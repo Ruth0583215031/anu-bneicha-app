@@ -1,0 +1,22 @@
+<!-- בס"ד -->
+@if (userService.currentUser() === null) {
+  <p>אנא בחר משתמש</p>
+} @else if (userService.isAdmin()) {
+<button class="admin-btn">פאנל ניהול ובקרת דיווחים</button>
+} @else if (userService.currentUser()?.role === Role.PROFESSIONAL) {
+<button class="professional-btn">שאלות מקצועיות הממתינות לך</button>
+} @else if (userService.currentUser()?.role === Role.MODERATOR) {
+<button class="moderator-btn">דיווחים ממתינים לך</button>
+} @else {
+<button class="forum-btn">כניסה לפורום {{sectorLabels[userService.currentUser()!.sector]}}</button>
+}
+
+<hr>
+<button class="login-btn" (click)="userService.loginAs(Role.ADMIN)">כניסה כמנהל</button>
+<button class="login-btn" (click)="userService.loginAs(Role.PROFESSIONAL)">כניסה כאיש מקצוע</button>
+<button class="login-btn" (click)="userService.loginAs(Role.MODERATOR)">כניסה כמבקר</button>
+<button class="login-btn" (click)="userService.loginAs(Role.USER)">כניסה כמשתמש</button>
+
+<hr>
+<button class="login-btn" (click)="router.navigate(['/admin-panel'])">עבור לפאנל ניהול</button>
+<button class="login-btn" (click)="router.navigate(['/consulting'])">עבור לייעוץ</button>
